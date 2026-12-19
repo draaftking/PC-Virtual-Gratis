@@ -1,0 +1,26 @@
+
+name: PC Virtual - Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Iniciar Windows
+        shell: pwsh
+        run: |
+          Write-Host "WINDOWS VIRTUAL INICIADO"
+          Write-Host "Sistema:"
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+          Write-Host "Processador:"
+          Get-CimInstance Win32_Processor | Select-Object Name
+          Write-Host "Memoria:"
+          Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+          Write-Host "Teste concluido!"
